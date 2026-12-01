@@ -1,0 +1,14 @@
+# .github/metadata.yaml
+description: "Swift implementation of ISO 80000-1: Quantities and units — Part 1: General (the SI decimal prefixes)."
+topics:
+  - standards
+  - iso
+  - iso-80000
+  - iso-80000-1
+  - si
+  - units
+  - prefixes
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: standards
