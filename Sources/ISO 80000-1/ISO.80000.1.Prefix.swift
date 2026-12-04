@@ -10,11 +10,11 @@ extension ISO.`80000`.`1` {
 
         public let exponent: Int
 
-        public init(name: String, symbol: String, base: Int = 10, exponent: Int) {
+        public init<Integer: BinaryInteger>(name: String, symbol: String, base: Integer = 10, exponent: Integer) {
             self.name = name
             self.symbol = symbol
-            self.base = base
-            self.exponent = exponent
+            self.base = Int(base)
+            self.exponent = Int(exponent)
         }
     }
 }
