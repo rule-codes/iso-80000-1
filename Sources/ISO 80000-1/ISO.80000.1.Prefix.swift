@@ -1,6 +1,6 @@
 extension ISO.`80000`.`1` {
 
-    public struct Prefix {
+    @frozen public struct Prefix {
 
         public let name: String
 
