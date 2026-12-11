@@ -117,4 +117,30 @@ extension `ISO.80000.1.Prefix Tests`.Test.Unit {
         #expect(exponents.first == -30)
         #expect(exponents.last == 30)
     }
+
+    @Test func `multiples run from deca to quetta and submultiples from deci to quecto`() {
+        #expect(ISO.`80000`.`1`.Prefix.multiples.first == .deca)
+        #expect(ISO.`80000`.`1`.Prefix.multiples.last == .quetta)
+        #expect(ISO.`80000`.`1`.Prefix.multiples.map(\.exponent) == ISO.`80000`.`1`.Prefix.multiples.map(\.exponent).sorted())
+        #expect(ISO.`80000`.`1`.Prefix.submultiples.first == .deci)
+        #expect(ISO.`80000`.`1`.Prefix.submultiples.last == .quecto)
+        #expect(ISO.`80000`.`1`.Prefix.submultiples.map(\.exponent) == ISO.`80000`.`1`.Prefix.submultiples.map(\.exponent).sorted(by: >))
+    }
+
+    @Test func `the micro symbol is the micro sign, not the Greek letter mu`() {
+        #expect(Array(ISO.`80000`.`1`.Prefix.micro.symbol.utf8) == [0xC2, 0xB5])
+    }
+
+    @Test func `no prefix has a power of zero`() {
+        #expect(ISO.`80000`.`1`.Prefix.all.allSatisfy { $0.exponent != 0 })
+    }
+
+    @Test func `two prefixes are equal only when name, symbol, base and exponent all match`() {
+        let kilo = ISO.`80000`.`1`.Prefix.kilo
+        #expect(kilo == ISO.`80000`.`1`.Prefix(name: "kilo", symbol: "k", exponent: 3))
+        #expect(kilo != ISO.`80000`.`1`.Prefix(name: "kilo-", symbol: "k", exponent: 3))
+        #expect(kilo != ISO.`80000`.`1`.Prefix(name: "kilo", symbol: "K", exponent: 3))
+        #expect(kilo != ISO.`80000`.`1`.Prefix(name: "kilo", symbol: "k", base: 2, exponent: 3))
+        #expect(kilo != ISO.`80000`.`1`.Prefix(name: "kilo", symbol: "k", exponent: 4))
+    }
 }
