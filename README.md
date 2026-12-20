@@ -20,6 +20,5 @@ Class: standard.
 
 ### ISO_80000_1
 
-- `ISO.80000` (enum)
-- `ISO.80000.1` (enum)
-- `ISO.80000.1.Prefix` (struct)
+- `ISO.800001` (enum)
+- `ISO.800001.Prefix` (struct)

@@ -1,4 +1,4 @@
-extension ISO.`80000`.`1` {
+extension ISO.`800001` {
 
     @frozen public struct Prefix {
 
@@ -19,15 +19,15 @@ extension ISO.`80000`.`1` {
     }
 }
 
-extension ISO.`80000`.`1`.Prefix: Equatable {}
-extension ISO.`80000`.`1`.Prefix: Hashable {}
-extension ISO.`80000`.`1`.Prefix: Sendable {}
+extension ISO.`800001`.Prefix: Equatable {}
+extension ISO.`800001`.Prefix: Hashable {}
+extension ISO.`800001`.Prefix: Sendable {}
 
-extension ISO.`80000`.`1`.Prefix: CustomStringConvertible {
+extension ISO.`800001`.Prefix: CustomStringConvertible {
     public var description: String { symbol }
 }
 
-extension ISO.`80000`.`1`.Prefix {
+extension ISO.`800001`.Prefix {
 
     public var factor: Double {
         if base == 10, let literal = Double("1e\(exponent)") {
@@ -40,7 +40,7 @@ extension ISO.`80000`.`1`.Prefix {
     }
 }
 
-extension ISO.`80000`.`1`.Prefix {
+extension ISO.`800001`.Prefix {
 
     public static let deca = Self(name: "deca", symbol: "da", exponent: 1)
 
@@ -67,7 +67,7 @@ extension ISO.`80000`.`1`.Prefix {
     public static let quetta = Self(name: "quetta", symbol: "Q", exponent: 30)
 }
 
-extension ISO.`80000`.`1`.Prefix {
+extension ISO.`800001`.Prefix {
 
     public static let deci = Self(name: "deci", symbol: "d", exponent: -1)
 
@@ -94,7 +94,7 @@ extension ISO.`80000`.`1`.Prefix {
     public static let quecto = Self(name: "quecto", symbol: "q", exponent: -30)
 }
 
-extension ISO.`80000`.`1`.Prefix {
+extension ISO.`800001`.Prefix {
 
     public static let multiples: [Self] = [
         .deca, .hecto, .kilo, .mega, .giga, .tera,
