@@ -85,6 +85,13 @@ extension `ISO.800001.Prefix Tests`.Test.Unit {
         #expect(ISO.`800001`.Prefix.micro.factor == 1e-6)
     }
 
+    @Test func `factor of a prefix on another base is a power of that base`() {
+        let kibi = ISO.`800001`.Prefix(name: "kibi", symbol: "Ki", base: 2, exponent: 10)
+        let inverse = ISO.`800001`.Prefix(name: "inverse kibi", symbol: "1/Ki", base: 2, exponent: -10)
+        #expect(kibi.factor == 1024.0)
+        #expect(inverse.factor == 1.0 / 1024.0)
+    }
+
     @Test func `factor handles large exponents without overflow`() {
 
         #expect(ISO.`800001`.Prefix.quetta.factor.isFinite)

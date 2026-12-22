@@ -21,7 +21,6 @@ extension ISO.`800001` {
 
 extension ISO.`800001`.Prefix: Equatable {}
 extension ISO.`800001`.Prefix: Hashable {}
-extension ISO.`800001`.Prefix: Sendable {}
 
 extension ISO.`800001`.Prefix: CustomStringConvertible {
     public var description: String { symbol }
