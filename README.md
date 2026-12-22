@@ -4,6 +4,13 @@ Use this package when you need the SI decimal prefixes, from quecto to quetta, w
 
 Class: standard.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/iso-80000-1", branch: "main")`
+- `.product(name: "ISO 80000-1", package: "iso-80000-1")`
+
 ## Products
 
 - `ISO 80000-1` (library)
