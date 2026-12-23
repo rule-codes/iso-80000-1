@@ -27,5 +27,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ### ISO_80000_1
 
-- `ISO.80000-1` (enum)
-- `ISO.80000-1.Prefix` (struct)
+- `ISO.80000-1` (typealias)
+- `ISO.80000.1` (enum)
+- `ISO.80000.1.Prefix` (struct)

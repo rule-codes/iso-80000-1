@@ -1,5 +1,5 @@
-public import ISO
+public import ISO_80000
 
 extension ISO {
-    @frozen public enum `80000-1` {}
+    public typealias `80000-1` = `80000`.`1`
 }
