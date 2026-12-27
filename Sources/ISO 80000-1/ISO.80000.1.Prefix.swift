@@ -9,13 +9,6 @@ extension ISO.`80000`.`1` {
         public let base: Int
 
         public let exponent: Int
-
-        internal init(name: String, symbol: String, base: Int = 10, exponent: Int) {
-            self.name = name
-            self.symbol = symbol
-            self.base = base
-            self.exponent = exponent
-        }
     }
 }
 
@@ -51,56 +44,56 @@ extension ISO.`80000`.`1`.Prefix {
 
 extension ISO.`80000`.`1`.Prefix {
 
-    public static let deca = Self(name: "deca", symbol: "da", exponent: 1)
+    public static let deca = Self(name: "deca", symbol: "da", base: 10, exponent: 1)
 
-    public static let hecto = Self(name: "hecto", symbol: "h", exponent: 2)
+    public static let hecto = Self(name: "hecto", symbol: "h", base: 10, exponent: 2)
 
-    public static let kilo = Self(name: "kilo", symbol: "k", exponent: 3)
+    public static let kilo = Self(name: "kilo", symbol: "k", base: 10, exponent: 3)
 
-    public static let mega = Self(name: "mega", symbol: "M", exponent: 6)
+    public static let mega = Self(name: "mega", symbol: "M", base: 10, exponent: 6)
 
-    public static let giga = Self(name: "giga", symbol: "G", exponent: 9)
+    public static let giga = Self(name: "giga", symbol: "G", base: 10, exponent: 9)
 
-    public static let tera = Self(name: "tera", symbol: "T", exponent: 12)
+    public static let tera = Self(name: "tera", symbol: "T", base: 10, exponent: 12)
 
-    public static let peta = Self(name: "peta", symbol: "P", exponent: 15)
+    public static let peta = Self(name: "peta", symbol: "P", base: 10, exponent: 15)
 
-    public static let exa = Self(name: "exa", symbol: "E", exponent: 18)
+    public static let exa = Self(name: "exa", symbol: "E", base: 10, exponent: 18)
 
-    public static let zetta = Self(name: "zetta", symbol: "Z", exponent: 21)
+    public static let zetta = Self(name: "zetta", symbol: "Z", base: 10, exponent: 21)
 
-    public static let yotta = Self(name: "yotta", symbol: "Y", exponent: 24)
+    public static let yotta = Self(name: "yotta", symbol: "Y", base: 10, exponent: 24)
 
-    public static let ronna = Self(name: "ronna", symbol: "R", exponent: 27)
+    public static let ronna = Self(name: "ronna", symbol: "R", base: 10, exponent: 27)
 
-    public static let quetta = Self(name: "quetta", symbol: "Q", exponent: 30)
+    public static let quetta = Self(name: "quetta", symbol: "Q", base: 10, exponent: 30)
 }
 
 extension ISO.`80000`.`1`.Prefix {
 
-    public static let deci = Self(name: "deci", symbol: "d", exponent: -1)
+    public static let deci = Self(name: "deci", symbol: "d", base: 10, exponent: -1)
 
-    public static let centi = Self(name: "centi", symbol: "c", exponent: -2)
+    public static let centi = Self(name: "centi", symbol: "c", base: 10, exponent: -2)
 
-    public static let milli = Self(name: "milli", symbol: "m", exponent: -3)
+    public static let milli = Self(name: "milli", symbol: "m", base: 10, exponent: -3)
 
-    public static let micro = Self(name: "micro", symbol: "µ", exponent: -6)
+    public static let micro = Self(name: "micro", symbol: "µ", base: 10, exponent: -6)
 
-    public static let nano = Self(name: "nano", symbol: "n", exponent: -9)
+    public static let nano = Self(name: "nano", symbol: "n", base: 10, exponent: -9)
 
-    public static let pico = Self(name: "pico", symbol: "p", exponent: -12)
+    public static let pico = Self(name: "pico", symbol: "p", base: 10, exponent: -12)
 
-    public static let femto = Self(name: "femto", symbol: "f", exponent: -15)
+    public static let femto = Self(name: "femto", symbol: "f", base: 10, exponent: -15)
 
-    public static let atto = Self(name: "atto", symbol: "a", exponent: -18)
+    public static let atto = Self(name: "atto", symbol: "a", base: 10, exponent: -18)
 
-    public static let zepto = Self(name: "zepto", symbol: "z", exponent: -21)
+    public static let zepto = Self(name: "zepto", symbol: "z", base: 10, exponent: -21)
 
-    public static let yocto = Self(name: "yocto", symbol: "y", exponent: -24)
+    public static let yocto = Self(name: "yocto", symbol: "y", base: 10, exponent: -24)
 
-    public static let ronto = Self(name: "ronto", symbol: "r", exponent: -27)
+    public static let ronto = Self(name: "ronto", symbol: "r", base: 10, exponent: -27)
 
-    public static let quecto = Self(name: "quecto", symbol: "q", exponent: -30)
+    public static let quecto = Self(name: "quecto", symbol: "q", base: 10, exponent: -30)
 }
 
 extension ISO.`80000`.`1`.Prefix {
