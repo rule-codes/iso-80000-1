@@ -85,11 +85,35 @@ extension `ISO.80000.1.Prefix Tests`.Test.Unit {
         #expect(ISO.`80000`.`1`.Prefix.micro.factor == 1e-6)
     }
 
-    @Test func `factor of a prefix on another base is a power of that base`() {
-        let kibi = ISO.`80000`.`1`.Prefix(name: "kibi", symbol: "Ki", base: 2, exponent: 10)
-        let inverse = ISO.`80000`.`1`.Prefix(name: "inverse kibi", symbol: "1/Ki", base: 2, exponent: -10)
+    @Test func `factor of a prefix on another base is a power of that base`() throws {
+        let kibi = try #require(ISO.`80000`.`1`.Prefix(name: "kibi", symbol: "Ki", base: 2, exponent: 10))
+        let inverse = try #require(ISO.`80000`.`1`.Prefix(name: "inverse kibi", symbol: "1/Ki", base: 2, exponent: -10))
         #expect(kibi.factor == 1024.0)
         #expect(inverse.factor == 1.0 / 1024.0)
+    }
+
+    @Test(arguments: [Int.min, Int.min + 1, -1025, -1024, 0, 1023, 1024, 1025, Int.max - 1, Int.max])
+    func `factor of any exponent is the power that floating point gives`(exponent: Int) throws {
+        for base in [-2, -1, 0, 1, 2, 3] {
+            let prefix = try #require(ISO.`80000`.`1`.Prefix(name: "p", symbol: "p", base: base, exponent: exponent))
+            var power = 1.0
+            if exponent != 0 {
+                let size = abs(base) == 1 ? 1.0 : base == 0 ? 0.0 : (exponent.magnitude < 1024 ? (0..<exponent.magnitude).reduce(1.0) { size, _ in size * Double(abs(base)) } : .infinity)
+                power = base < 0 && !exponent.isMultiple(of: 2) ? -size : size
+            }
+            #expect(prefix.factor == (exponent < 0 ? 1 / power : power))
+        }
+    }
+
+    @Test func `factor of a decimal prefix beyond Double is infinite or zero`() {
+        #expect(ISO.`80000`.`1`.Prefix(name: "p", symbol: "p", exponent: Int.max)?.factor == .infinity)
+        #expect(ISO.`80000`.`1`.Prefix(name: "p", symbol: "p", exponent: Int.min)?.factor == 0)
+    }
+
+    @Test func `a base or an exponent beyond Int gives no prefix`() {
+        #expect(ISO.`80000`.`1`.Prefix(name: "p", symbol: "p", base: 10, exponent: UInt64.max) == nil)
+        #expect(ISO.`80000`.`1`.Prefix(name: "p", symbol: "p", base: UInt64.max, exponent: 1) == nil)
+        #expect(ISO.`80000`.`1`.Prefix(name: "p", symbol: "p", base: 10, exponent: UInt64(Int64.max))?.exponent == Int.max)
     }
 
     @Test func `factor handles large exponents without overflow`() {

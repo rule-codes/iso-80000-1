@@ -10,12 +10,20 @@ extension ISO.`80000`.`1` {
 
         public let exponent: Int
 
-        public init<Integer: BinaryInteger>(name: String, symbol: String, base: Integer = 10, exponent: Integer) {
+        internal init(name: String, symbol: String, base: Int = 10, exponent: Int) {
             self.name = name
             self.symbol = symbol
-            self.base = Int(base)
-            self.exponent = Int(exponent)
+            self.base = base
+            self.exponent = exponent
         }
+    }
+}
+
+extension ISO.`80000`.`1`.Prefix {
+
+    public init?<Integer: BinaryInteger>(name: String, symbol: String, base: Integer = 10, exponent: Integer) {
+        guard let base = Int(exactly: base), let exponent = Int(exactly: exponent) else { return nil }
+        self.init(name: name, symbol: symbol, base: base, exponent: exponent)
     }
 }
 
@@ -32,7 +40,9 @@ extension ISO.`80000`.`1`.Prefix {
         if base == 10, let literal = Double("1e\(exponent)") {
             return literal
         }
-        let power = (0..<abs(exponent)).reduce(1.0) { product, _ in
+        let magnitude = exponent.magnitude
+        let steps = min(magnitude, 1024 + magnitude % 2)
+        let power = (0..<steps).reduce(1.0) { product, _ in
             product * Double(base)
         }
         return exponent < 0 ? 1 / power : power
