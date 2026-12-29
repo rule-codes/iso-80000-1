@@ -1,10 +1,12 @@
 # iso-80000-1
 
+An independent implementation of ISO 80000-1. Not affiliated with, endorsed by or certified by ISO.
+
 Use this package when you need the SI decimal prefixes, from quecto to quetta, with their names, symbols and powers of ten, instead of keeping your own table.
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
